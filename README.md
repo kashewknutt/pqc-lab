@@ -1,0 +1,42 @@
+# PQC Lab
+
+A solo, hands-on study of post-quantum cryptography in Go. The first experiment follows an ML-KEM-768 key exchange from public-key bytes to a shared secret, then measures the cost of each operation.
+
+**Status:** Planning complete. Implementation and measurements are pending.
+
+## Goals
+
+- Explain what each party receives, which bytes are sent, and how both parties derive the same secret.
+- Verify valid exchange, malformed inputs, and the byte sizes specified by FIPS 203.
+- Publish a versioned result that another developer can reproduce from a fresh checkout.
+
+## Milestone 1 · Run the exchange
+
+- [ ] Pin a supported Go patch for local development and CI.
+- [ ] Build a small command using the standard library’s `crypto/mlkem` package. Generate the receiver’s key, serialize and parse the public key, encapsulate, and decapsulate.
+- [ ] Report whether the secrets match and show the public key, ciphertext, and secret lengths. Keep secret bytes out of output.
+- [ ] Document the run command and expected output. Verify it from a fresh checkout.
+
+**Done when** a fresh checkout runs the command and reports matching secrets, a 1,184-byte public key, a 1,088-byte ciphertext, and a 32-byte shared secret.
+
+## Milestone 2 · Release a reproducible experiment
+
+- [ ] Test the round trip and exact sizes. Verify that a truncated ciphertext returns an error and a same-length mutation produces a different secret without an error (implicit rejection).
+- [ ] Run correctness checks in GitHub Actions.
+- [ ] Benchmark key generation, encapsulation, and decapsulation separately. Keep setup outside the timed sections and repeat each benchmark ten times.
+- [ ] Publish raw results, a summary of timing and allocations, the exact commands, and the Go version, OS, CPU, and architecture.
+- [ ] Link the findings and passing CI run from the `v0.1.0` release.
+
+**Done when** a reviewer can start from the tag, run the checks, and reproduce the measurement procedure.
+
+## Decisions
+
+Start with one parameter set and Go’s standard library. This keeps setup small and makes room to study the exchange and its failure behavior. The first release covers a local experiment with generated keys. Authentication, application encryption, and deployment are outside its scope.
+
+After reviewing `v0.1.0`, decide whether to compare classical and hybrid key exchange in a separate TLS 1.3 experiment.
+
+## References
+
+- [NIST FIPS 203 · ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final)
+- [Go standard library · crypto/mlkem](https://pkg.go.dev/crypto/mlkem)
+- [Go testing · benchmarks](https://pkg.go.dev/testing#hdr-Benchmarks)
