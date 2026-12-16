@@ -1,0 +1,42 @@
+6df7f10b7cb3b6ed6e345f376489f93f4c8e1241
+go version go1.27.5 darwin/arm64
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+Apple M5
+goos: darwin
+goarch: arm64
+pkg: github.com/kashewknutt/pqc-lab
+cpu: Apple M5
+BenchmarkKeyGeneration-10    	   22338	     53459 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22281	     53628 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22587	     53152 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22533	     53293 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22480	     53256 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22546	     53280 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22467	     55306 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   21026	     55170 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22549	     53341 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkKeyGeneration-10    	   22550	     53142 ns/op	    8200 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29398	     40837 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29287	     40880 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29313	     40917 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29277	     41081 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29167	     41018 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29324	     50022 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29016	     41128 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   27537	     41892 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29241	     41086 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkEncapsulation-10    	   29157	     41216 ns/op	    1216 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   20091	     59718 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   10000	    106461 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   19914	     60211 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   19936	     60134 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   19927	     67140 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   19855	     60173 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   19945	     60256 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   20029	     60019 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   19754	     60345 ns/op	      64 B/op	       2 allocs/op
+BenchmarkDecapsulation-10    	   20018	     59959 ns/op	      64 B/op	       2 allocs/op
+PASS
+ok  	github.com/kashewknutt/pqc-lab	36.476s

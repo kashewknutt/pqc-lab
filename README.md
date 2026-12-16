@@ -2,7 +2,26 @@
 
 A solo, hands-on study of post-quantum cryptography in Go. The first experiment follows an ML-KEM-768 key exchange from public-key bytes to a shared secret, then measures the cost of each operation.
 
-**Status:** Planning complete. Implementation and measurements are pending.
+**Scope:** A local, two-party experiment with generated keys. The only values the command prints are byte lengths and the match result.
+
+## Run the lab
+
+Use Go 1.27.5, the patch pinned in `go.mod`.
+
+```sh
+go run .
+go test -v ./...
+```
+
+```text
+ML-KEM-768
+Public key: 1184 bytes
+Ciphertext: 1088 bytes
+Shared secret: 32 bytes
+Secrets match: true
+```
+
+The receiver generates a key pair and gives the sender the serialized public key. The sender parses it, derives a shared secret through encapsulation, and returns the ciphertext. The receiver uses its private key and the ciphertext to derive its copy of the secret. The command checks the two copies in memory.
 
 ## Goals
 
@@ -12,22 +31,30 @@ A solo, hands-on study of post-quantum cryptography in Go. The first experiment 
 
 ## Milestone 1 · Run the exchange
 
-- [ ] Pin a supported Go patch for local development and CI.
-- [ ] Build a small command using the standard library’s `crypto/mlkem` package. Generate the receiver’s key, serialize and parse the public key, encapsulate, and decapsulate.
-- [ ] Report whether the secrets match and show the public key, ciphertext, and secret lengths. Keep secret bytes out of output.
-- [ ] Document the run command and expected output. Verify it from a fresh checkout.
+- [x] Pin a supported Go patch for local development and CI.
+- [x] Build a small command using the standard library’s `crypto/mlkem` package. Generate the receiver’s key, serialize and parse the public key, encapsulate, and decapsulate.
+- [x] Report whether the secrets match and show the public key, ciphertext, and secret lengths. Keep secret bytes out of output.
+- [x] Document the run command and expected output. Verify it from a fresh checkout.
 
 **Done when** a fresh checkout runs the command and reports matching secrets, a 1,184-byte public key, a 1,088-byte ciphertext, and a 32-byte shared secret.
 
 ## Milestone 2 · Release a reproducible experiment
 
-- [ ] Test the round trip and exact sizes. Verify that a truncated ciphertext returns an error and a same-length mutation produces a different secret without an error (implicit rejection).
-- [ ] Run correctness checks in GitHub Actions.
-- [ ] Benchmark key generation, encapsulation, and decapsulation separately. Keep setup outside the timed sections and repeat each benchmark ten times.
-- [ ] Publish raw results, a summary of timing and allocations, the exact commands, and the Go version, OS, CPU, and architecture.
-- [ ] Link the findings and passing CI run from the `v0.1.0` release.
+- [x] Test the round trip and exact sizes. Verify that a truncated ciphertext returns an error and a same-length mutation produces a different secret without an error (implicit rejection).
+- [x] Run correctness checks in GitHub Actions.
+- [x] Benchmark key generation, encapsulation, and decapsulation separately. Keep setup outside the timed sections and repeat each benchmark ten times.
+- [x] Publish raw results, a summary of timing and allocations, the exact commands, and the Go version, OS, CPU, and architecture.
+- [x] Link the findings and passing CI run from the `v0.1.0` release.
 
 **Done when** a reviewer can start from the tag, run the checks, and reproduce the measurement procedure.
+
+## Reproduce the measurements
+
+```sh
+go test -run '^$' -bench . -benchmem -count=10 ./...
+```
+
+See the [benchmark report](results/README.md) for the environment, summary, and raw output. See [GitHub Actions](https://github.com/kashewknutt/pqc-lab/actions/workflows/ci.yml) for correctness runs.
 
 ## Decisions
 
