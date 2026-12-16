@@ -67,3 +67,11 @@ After reviewing `v0.1.0`, decide whether to compare classical and hybrid key exc
 - [NIST FIPS 203 · ML-KEM standard](https://csrc.nist.gov/pubs/fips/203/final)
 - [Go standard library · crypto/mlkem](https://pkg.go.dev/crypto/mlkem)
 - [Go testing · benchmarks](https://pkg.go.dev/testing#hdr-Benchmarks)
+
+## Interactive comparison
+
+Run `go run ./cmd/lab-web` and open [the local lab](http://127.0.0.1:8765). **Run comparison** generates seven fresh exchanges per approach and displays median stage times and serialized byte counts. The lattice panel lets you vary the modulus, noise bound, and sample count, then watch how many two-coordinate secrets fit every observation.
+
+Choose **Run TLS comparison** to measure X25519 and X25519 + ML-KEM-768 with a shared RSA certificate. See the [hybrid TLS report](results/hybrid-tls.md) for the setup and the raw samples.
+
+See the [experiment roadmap and blog notes](docs/experiments.md) for the comparison method, follow-up milestones, and a suggested narrative.
