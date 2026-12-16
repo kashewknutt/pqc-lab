@@ -70,7 +70,7 @@ After reviewing `v0.1.0`, decide whether to compare classical and hybrid key exc
 
 ## Interactive comparison
 
-Run `go run ./cmd/lab-web` and open [the local lab](http://127.0.0.1:8765). **Run comparison** generates seven fresh exchanges per approach and displays median stage times and serialized byte counts. The lattice slider shows how small errors change a toy modular equation.
+Run `go run ./cmd/lab-web` and open [the local lab](http://127.0.0.1:8765). **Run comparison** generates seven fresh exchanges per approach and displays median stage times and serialized byte counts. The lattice panel lets you vary the modulus, noise bound, and sample count, then watch how many two-coordinate secrets fit every observation.
 
 Choose **Run TLS comparison** to measure X25519 and X25519 + ML-KEM-768 with a shared RSA certificate. See the [hybrid TLS report](results/hybrid-tls.md) for the setup and the raw samples.
 

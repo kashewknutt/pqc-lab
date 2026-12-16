@@ -27,13 +27,13 @@ The [hybrid TLS report](../results/hybrid-tls.md) records the follow-up comparis
 | Interactive measurements | Local browser lab and screenshot | Run seven verified exchanges per approach. Show measured stage times, two wire sizes, sample count, and runtime environment. |
 | Hybrid TLS | Loopback comparison of TLS 1.3 using X25519 and X25519MLKEM768 | Reuse the same verified certificate, disable resumption, confirm the negotiated group, repeat the handshakes, and publish latency and bytes with environment details. [Go TLS API](https://pkg.go.dev/crypto/tls#ConnectionState) |
 | RSA and PQC migration | TLS authentication and key establishment walkthrough | Hold an RSA signing certificate fixed across both TLS groups. Show how RSA authenticates the server while the negotiated group establishes the key. Record the distinct role of each primitive in a short sequence diagram. |
-| Lattice math | Reproducible toy experiment with interactive arithmetic | Extend the slider into a small seeded experiment. Vary the modulus, error, and sample count. For tiny inputs, enumerate secret candidates and report how many fit the stated error bound. Describe what the toy borrows from Learning With Errors. [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) |
+| Lattice math | Reproducible toy experiment with interactive arithmetic | Use a small seeded experiment. Vary the modulus, error, and sample count. For tiny inputs, enumerate secret candidates and report how many fit the stated error bound. Describe what the toy borrows from Learning With Errors. [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) |
 
 ## Blog draft from Rajat’s perspective
 
 > I wanted to turn my first post-quantum experiment into a comparison I could run and explain. I chose a concrete question for the lab. What does it take to get the same 32-byte secret to both sides using RSA-OAEP and ML-KEM? With Codex’s help, I put both experiments behind one button and measured key generation, sender work, and receiver work separately. That made it easier to see how wire size and compute time tell different stories.
 
-Follow that opening with your own run. Pull one timing and one byte count from the screenshot, then explain which stage each reflects. For the math section, move the error slider and work through one coordinate on paper. With the default values, the first coordinate is `(3×2 + 5×3 + 1) mod 17 = 5`. The second is `(7×2 + 2×3 − 1) mod 17 = 2`.
+Follow that opening with your own run. Pull one timing and one byte count from the screenshot, then explain which stage each reflects. For the math section, set the modulus to 17 and the noise bound to 2. Move from three samples to five and compare the candidate counts. See the [lattice walkthrough](../results/lattice-toy.md) for the exact progression.
 
 **Suggested title**
 What changed when I compared RSA and ML-KEM in Go

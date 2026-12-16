@@ -6,6 +6,7 @@
 <title>PQC Lab · Key establishment</title>
 <link rel="stylesheet" href="/style.css">
 <script src="/lab.js" defer></script>
+<script src="/lattice.mjs" type="module"></script>
 </head>
 <body>
 <main>
@@ -50,13 +51,35 @@
 <p class="note">RSA authenticates the server in both runs. Each connection verifies the certificate and negotiates the configured group. Measurements include TLS records over loopback TCP, with session resumption, TCP setup, and application data outside the measurement.</p>
 </section>
 <section id="lattice" class="panel lattice">
-<div><h2>Lattice math · A toy example</h2>
-<p>Multiply a public matrix <var>A</var> by a secret vector <var>s</var>, add small error <var>e</var>, then reduce each coordinate modulo 17. This two-coordinate example illustrates noisy modular arithmetic behind Learning With Errors.</p>
-<p class="equation"><var>b</var> = (<var>A</var><var>s</var> + <var>e</var>) mod 17</p></div>
-<div class="math-control"><label for="noise">First error coordinate <output id="noiseValue" for="noise">1</output></label>
-<input id="noise" type="range" min="-3" max="3" step="1" value="1">
-<p>A = [[3, 5], [7, 2]]<br>s = [2, 3] · e = [<span id="error">1</span>, −1]</p>
-<strong id="vector" aria-live="polite">b = [5, 2]</strong></div>
+<div class="lattice-heading"><h2>Which secrets fit the samples?</h2>
+<p>Explore a two-coordinate Learning With Errors toy model. Every sample adds bounded noise to a modular dot product.</p>
+<p class="equation"><var>bᵢ</var> = (<var>aᵢ · s</var> + <var>eᵢ</var>) mod <var>q</var>, &nbsp; |<var>eᵢ</var>| ≤ <var>B</var></p></div>
+<div class="lattice-controls">
+<div><label for="modulus">Modulus <var>q</var></label><output for="modulus" id="modulus-value">17</output>
+<input id="modulus" type="range" min="5" max="61" value="17"></div>
+<div><label for="noise">Noise bound <var>B</var></label><output for="noise" id="noise-value">2</output>
+<input id="noise" type="range" min="0" max="8" value="2"></div>
+<div><label for="sample-count">Samples</label><output for="sample-count" id="sample-count-value">3</output>
+<input id="sample-count" type="range" min="0" max="12" value="3"></div>
+</div>
+<div class="lattice-results">
+<div class="candidate-plot">
+<h3>Candidate grid</h3>
+<div class="axis-x">First secret coordinate →</div>
+<div class="axis-layout"><div class="axis-y">Second secret coordinate ↑</div>
+<canvas id="candidate-grid" width="610" height="610" role="img" aria-label="Candidate grid"></canvas></div>
+<div class="grid-legend"><span><i></i>Fits every sample</span><span><i></i>Generated secret</span></div>
+</div>
+<div class="candidate-results">
+<p id="candidate-count" role="status" aria-atomic="true"></p>
+<h3>Remaining after each sample</h3>
+<ol id="candidate-history"></ol>
+</div>
+</div>
+<details id="sample-details"><summary>Inspect sample values</summary>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sample</th><th scope="col">Public vector aᵢ</th><th scope="col">Observed bᵢ</th><th scope="col">Generated error eᵢ</th></tr></thead>
+<tbody id="sample-values"></tbody></table></div></details>
+<p class="note">Fixed seed 42 · Generated secret (2, 3). A candidate survives when the shortest modular distance between its prediction and every observation is at most B.</p>
 </section>
 <footer><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 ↗</a><a href="https://github.com/kashewknutt/pqc-lab">Project source ↗</a></footer>
 </main>

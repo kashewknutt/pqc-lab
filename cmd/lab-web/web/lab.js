@@ -28,17 +28,6 @@ run.addEventListener('click', async () => {
   }
 });
 
-const noise = document.querySelector('#noise');
-function updateToy() {
-  const error = Number(noise.value);
-  const mod17 = value => ((value % 17) + 17) % 17;
-  document.querySelector('#noiseValue').textContent = error;
-  document.querySelector('#error').textContent = error;
-  document.querySelector('#vector').textContent = 'b = [' + mod17(3 * 2 + 5 * 3 + error) + ', ' + mod17(7 * 2 + 2 * 3 - 1) + ']';
-}
-noise.addEventListener('input', updateToy);
-updateToy();
-
 const runTLS = document.querySelector('#run-tls');
 const tlsStatus = document.querySelector('#tls-status');
 const tlsCertificate = document.querySelector('#tls-certificate');
