@@ -39,7 +39,15 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(files))
 	slot := make(chan struct{}, 1)
-	mux.HandleFunc("POST /api/compare", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /api/tls", oneRunAtATime(slot, serveTLSComparison))
+	mux.HandleFunc("POST /api/compare", oneRunAtATime(slot, servePrimitiveComparison))
+	server := &http.Server{Addr: "127.0.0.1:8765", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	log.Printf("PQC Lab at http://%s", server.Addr)
+	log.Fatal(server.ListenAndServe())
+}
+
+func oneRunAtATime(slot chan struct{}, next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		select {
 		case slot <- struct{}{}:
 			defer func() { <-slot }()
@@ -47,38 +55,39 @@ func main() {
 			http.Error(w, "A comparison is already running.", http.StatusTooManyRequests)
 			return
 		}
-		var kem, classical []sample
-		for range trials {
-			if r.Context().Err() != nil {
-				return
-			}
-			a, err := measureMLKEM()
-			if err != nil {
-				log.Print(err)
-				http.Error(w, "ML-KEM run failed.", http.StatusInternalServerError)
-				return
-			}
-			b, err := measureRSA()
-			if err != nil {
-				log.Print(err)
-				http.Error(w, "RSA run failed.", http.StatusInternalServerError)
-				return
-			}
-			kem = append(kem, a)
-			classical = append(classical, b)
+		next(w, r)
+	}
+}
+
+func servePrimitiveComparison(w http.ResponseWriter, r *http.Request) {
+	var kem, classical []sample
+	for range trials {
+		if r.Context().Err() != nil {
+			return
 		}
-		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("Cache-Control", "no-store")
-		if err := json.NewEncoder(w).Encode(map[string]any{
-			"mlkem": summary(kem), "rsa": summary(classical), "trials": trials,
-			"environment": runtime.Version() + " · " + runtime.GOOS + "/" + runtime.GOARCH,
-		}); err != nil {
+		a, err := measureMLKEM()
+		if err != nil {
 			log.Print(err)
+			http.Error(w, "ML-KEM run failed.", http.StatusInternalServerError)
+			return
 		}
-	})
-	server := &http.Server{Addr: "127.0.0.1:8765", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
-	log.Printf("PQC Lab at http://%s", server.Addr)
-	log.Fatal(server.ListenAndServe())
+		b, err := measureRSA()
+		if err != nil {
+			log.Print(err)
+			http.Error(w, "RSA run failed.", http.StatusInternalServerError)
+			return
+		}
+		kem = append(kem, a)
+		classical = append(classical, b)
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	if err := json.NewEncoder(w).Encode(map[string]any{
+		"mlkem": summary(kem), "rsa": summary(classical), "trials": trials,
+		"environment": runtime.Version() + " · " + runtime.GOOS + "/" + runtime.GOARCH,
+	}); err != nil {
+		log.Print(err)
+	}
 }
 
 func measureMLKEM() (sample, error) {

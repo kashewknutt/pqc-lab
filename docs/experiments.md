@@ -18,6 +18,8 @@ ML-KEM-768 encapsulates a secret for the receiver. RSA-3072 draws a random secre
 
 All 14 exchanges matched with Go 1.27.5 on macOS arm64. This is one UI run. Key-generation latency varies with the random keys and host load.
 
+The [hybrid TLS report](../results/hybrid-tls.md) records the follow-up comparison alongside its raw samples.
+
 ## Milestones
 
 | Milestone | Deliverable | Acceptance criteria |

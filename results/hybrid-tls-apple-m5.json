@@ -1,0 +1,264 @@
+{
+  "environment": {
+    "cpu": "Apple M5",
+    "os": "macOS 26.4.1",
+    "arch": "arm64",
+    "go": "go1.27.5"
+  },
+  "x25519": [
+    {
+      "latencyNs": 4426709,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3784167,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 4272875,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3874917,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3790792,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3773042,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3797583,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3798916,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3782041,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3787125,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 4005792,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3837916,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3832875,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3816334,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3795958,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3794250,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3797291,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3805458,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 4032667,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3869042,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3796791,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3804834,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3844416,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3814959,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    },
+    {
+      "latencyNs": 3734584,
+      "clientBytes": 315,
+      "serverBytes": 1676
+    }
+  ],
+  "hybrid": [
+    {
+      "latencyNs": 4338875,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3996833,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4082541,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4097833,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4069167,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3978542,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4041833,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4060167,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3927084,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4095625,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3938541,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3947417,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3951125,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4080208,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3961875,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4023541,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3966209,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4021709,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3979375,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3947583,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3951583,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3994917,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3972250,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 4004291,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    },
+    {
+      "latencyNs": 3932875,
+      "clientBytes": 1499,
+      "serverBytes": 2764
+    }
+  ],
+  "fingerprint": "7462795c87a22fda7b331b58e2c6bf4acf00ff8fee27006e050cdee343b1289d",
+  "trials": 25
+}

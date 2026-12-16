@@ -9,7 +9,7 @@
 </head>
 <body>
 <main>
-<nav aria-label="Lab navigation"><strong>PQC<span> / </span>LAB</strong><div><a href="#comparison">Comparison</a><a href="#lattice">Lattice math</a></div></nav>
+<nav aria-label="Lab navigation"><strong>PQC<span> / </span>LAB</strong><div><a href="#comparison">Comparison</a><a href="#hybrid">Hybrid TLS</a><a href="#lattice">Lattice math</a></div></nav>
 <header>
 <div>
 <h1>Key establishment<br><em>under the clock.</em></h1>
@@ -31,6 +31,23 @@
 </tbody></table>
 </div>
 <p class="note">RSA wraps a random 32-byte value with OAEP and SHA-256. ML-KEM derives its secret during encapsulation. Timings exclude public-key serialization and parsing. Public-key sizes use raw ML-KEM bytes and RSA PKCS #1 DER. The two columns represent different security assumptions.</p>
+</section>
+<section id="hybrid" class="panel">
+<div class="section-title tls-title"><div><h2>Hybrid TLS 1.3</h2>
+<p>One RSA-3072 certificate. Two key exchange groups.</p></div>
+<button id="run-tls">Run TLS comparison <span aria-hidden="true">↗</span></button></div>
+<p id="tls-status" role="status">Ready to run on loopback TCP.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Handshake measurement</th><th scope="col" class="kem">X25519</th><th scope="col" class="rsa">X25519 + ML-KEM-768</th></tr></thead>
+<tbody>
+<tr><th scope="row">Median latency</th><td data-tls="x25519.latencyNs">—</td><td data-tls="hybrid.latencyNs">—</td></tr>
+<tr><th scope="row">Latency range</th><td data-tls="x25519.range">—</td><td data-tls="hybrid.range">—</td></tr>
+<tr class="divider"><th scope="row">Client → server TLS bytes</th><td data-tls="x25519.clientBytes">—</td><td data-tls="hybrid.clientBytes">—</td></tr>
+<tr><th scope="row">Server → client TLS bytes</th><td data-tls="x25519.serverBytes">—</td><td data-tls="hybrid.serverBytes">—</td></tr>
+<tr><th scope="row">Total TLS bytes</th><td data-tls="x25519.total">—</td><td data-tls="hybrid.total">—</td></tr>
+</tbody></table></div>
+<p id="tls-certificate" class="note"></p>
+<p class="note">RSA authenticates the server in both runs. Each connection verifies the certificate and negotiates the configured group. Measurements include TLS records over loopback TCP, with session resumption, TCP setup, and application data outside the measurement.</p>
 </section>
 <section id="lattice" class="panel lattice">
 <div><h2>Lattice math · A toy example</h2>

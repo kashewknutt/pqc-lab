@@ -42,3 +42,11 @@ td{font-size:18px;font-variant-numeric:tabular-nums;width:25%}
 .math-control strong{display:block;color:var(--mint);margin-top:7px}
 footer{border-bottom:0;border-top:1px solid var(--line);justify-content:start}
 @media(max-width:650px){main{width:calc(100% - 32px)}header{display:block}.controls{margin-top:18px}.panel{padding:15px}.section-title{display:block}.lattice{grid-template-columns:1fr}.math-control{border-left:0;padding-left:0}th,td{padding:8px 4px}td{font-size:15px}}
+
+#hybrid{scroll-margin-top:20px}
+.tls-title{align-items:center}
+.tls-title button{width:min(100%,230px)}
+#tls-status{margin-top:16px;color:var(--mint);font:13px/1.5 ui-monospace,monospace}
+#tls-certificate{margin-bottom:6px;overflow-wrap:anywhere}
+#hybrid td{min-width:135px}
+@media(max-width:650px){.tls-title button{margin-top:12px}#hybrid td{min-width:108px}nav div{gap:10px}}
