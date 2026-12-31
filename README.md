@@ -74,4 +74,10 @@ Run `go run ./cmd/lab-web` and open [the local lab](http://127.0.0.1:8765). **Ru
 
 Choose **Run TLS comparison** to measure X25519 and X25519 + ML-KEM-768 with a shared RSA certificate. See the [hybrid TLS report](results/hybrid-tls.md) for the setup and the raw samples.
 
+## Agent harness
+
+Run `go run ./cmd/lab-web`, open [the Agent harness panel](http://127.0.0.1:8765/#agent), and choose **Run agent evaluation**. The suite runs a scripted agent against a loopback tool server and scores task completion separately from channel trust. The same suite is also available as `POST /api/agent`.
+
+One run records, for X25519 and X25519 + ML-KEM-768: whether the task completed, whether the certificate was verified, the negotiated group, five tool calls, session latency, and TLS bytes. It also records transcript envelope sizes for ML-KEM-768 and RSA-3072/OAEP, and pass or fail for the hybrid-required policy, an untrusted certificate, and log hygiene. See the [agent harness report](results/agent-harness.md) for the recorded run and its limits.
+
 See the [experiment roadmap and blog notes](docs/experiments.md) for the comparison method, follow-up milestones, and a suggested narrative.

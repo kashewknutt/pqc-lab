@@ -6,11 +6,12 @@
 <title>PQC Lab · Key establishment</title>
 <link rel="stylesheet" href="/style.css">
 <script src="/lab.js" defer></script>
+<script src="/agent.js" defer></script>
 <script src="/lattice.mjs" type="module"></script>
 </head>
 <body>
 <main>
-<nav aria-label="Lab navigation"><strong>PQC<span> / </span>LAB</strong><div><a href="#comparison">Comparison</a><a href="#hybrid">Hybrid TLS</a><a href="#lattice">Lattice math</a></div></nav>
+<nav aria-label="Lab navigation"><strong>PQC<span> / </span>LAB</strong><div><a href="#comparison">Comparison</a><a href="#hybrid">Hybrid TLS</a><a href="#lattice">Lattice math</a><a href="#agent">Agent harness</a></div></nav>
 <header>
 <div>
 <h1>Key establishment<br><em>under the clock.</em></h1>
@@ -80,6 +81,32 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Sample</th><th scope="col">Public vector aᵢ</th><th scope="col">Observed bᵢ</th><th scope="col">Generated error eᵢ</th></tr></thead>
 <tbody id="sample-values"></tbody></table></div></details>
 <p class="note">Fixed seed 42 · Generated secret (2, 3). A candidate survives when the shortest modular distance between its prediction and every observation is at most B.</p>
+</section>
+<section id="agent" class="panel">
+<div class="section-title tls-title"><div><h2>Agent harness</h2>
+<p>Can the harness trust the tool channel?</p></div>
+<button id="run-agent">Run agent evaluation <span aria-hidden="true">↗</span></button></div>
+<p id="agent-status" role="status">Ready to run on loopback TCP.</p>
+<p id="agent-score" class="agent-score">—</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Session measurement</th><th scope="col" class="kem">X25519</th><th scope="col" class="rsa">X25519 + ML-KEM-768</th></tr></thead>
+<tbody>
+<tr><th scope="row">Task completed</th><td data-agent="classical.taskCompleted">—</td><td data-agent="hybrid.taskCompleted">—</td></tr>
+<tr><th scope="row">Channel verified</th><td data-agent="classical.channelVerified">—</td><td data-agent="hybrid.channelVerified">—</td></tr>
+<tr><th scope="row">Negotiated group</th><td data-agent="classical.group">—</td><td data-agent="hybrid.group">—</td></tr>
+<tr><th scope="row">Tool calls</th><td data-agent="classical.toolCalls">—</td><td data-agent="hybrid.toolCalls">—</td></tr>
+<tr class="divider"><th scope="row">Session latency</th><td data-agent="classical.latencyNs">—</td><td data-agent="hybrid.latencyNs">—</td></tr>
+<tr><th scope="row">Total TLS bytes</th><td data-agent="classical.totalBytes">—</td><td data-agent="hybrid.totalBytes">—</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Stored transcript</th><th scope="col" class="kem">ML-KEM-768</th><th scope="col" class="rsa">RSA-3072 / OAEP</th></tr></thead>
+<tbody>
+<tr><th scope="row">Envelope size</th><td data-envelope="mlkemBytes">—</td><td data-envelope="rsaBytes">—</td></tr>
+<tr><th scope="row">Opened to the recorded transcript</th><td data-envelope="mlkemRoundTrip">—</td><td data-envelope="rsaRoundTrip">—</td></tr>
+</tbody></table></div>
+<h3 class="agent-cases-title">Cases</h3>
+<ol id="agent-cases"></ol>
+<p class="note">Scripted local agent and a fixed status payload. Loopback TLS 1.3, five fresh tool calls per happy path, no session resumption. RSA still authenticates the tool server. Measurements are this host. Secret bytes stay out of the log. The hybrid-required case refuses a verified classical session, and an untrusted certificate leaves the task incomplete.</p>
 </section>
 <footer><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 ↗</a><a href="https://github.com/kashewknutt/pqc-lab">Project source ↗</a></footer>
 </main>

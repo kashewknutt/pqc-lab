@@ -1,0 +1,107 @@
+{
+  "recordedAt": "2026-12-31T14:47:23+05:30",
+  "source": "POST http://127.0.0.1:8765/api/agent",
+  "uiRun": "pending",
+  "baseCommit": "619d2c42b20988475e57e31f05e8ddcf6c4763fb",
+  "branch": "cursor/pqc-agent-harness-3bf4",
+  "environment": {
+    "cpu": "Apple M5",
+    "os": "macOS 26.4.1 (25E253)",
+    "arch": "darwin/arm64",
+    "go": "go1.27.5",
+    "suite": "go1.27.5 \u00b7 darwin/arm64"
+  },
+  "suite": {
+    "passed": 6,
+    "total": 6,
+    "calls": 5,
+    "classical": {
+      "taskCompleted": true,
+      "channelVerified": true,
+      "group": "X25519",
+      "toolCalls": 5,
+      "latencyNs": 11432083,
+      "clientBytes": 1720,
+      "serverBytes": 8560,
+      "totalBytes": 10280
+    },
+    "hybrid": {
+      "taskCompleted": true,
+      "channelVerified": true,
+      "group": "X25519MLKEM768",
+      "toolCalls": 5,
+      "latencyNs": 11005916,
+      "clientBytes": 7640,
+      "serverBytes": 14000,
+      "totalBytes": 21640
+    },
+    "envelope": {
+      "mlkemBytes": 1506,
+      "rsaBytes": 802,
+      "mlkemRoundTrip": true,
+      "rsaRoundTrip": true
+    },
+    "cases": [
+      {
+        "name": "classical-happy-path",
+        "passed": true,
+        "taskCompleted": true,
+        "channelVerified": true,
+        "group": "X25519",
+        "toolCalls": 5,
+        "latencyNs": 11432083,
+        "totalBytes": 10280,
+        "reason": "verified channel and completed the scripted task"
+      },
+      {
+        "name": "hybrid-happy-path",
+        "passed": true,
+        "taskCompleted": true,
+        "channelVerified": true,
+        "group": "X25519MLKEM768",
+        "toolCalls": 5,
+        "latencyNs": 11005916,
+        "totalBytes": 21640,
+        "reason": "verified channel and completed the scripted task"
+      },
+      {
+        "name": "hybrid-required-policy",
+        "passed": true,
+        "taskCompleted": false,
+        "channelVerified": true,
+        "group": "X25519",
+        "toolCalls": 1,
+        "latencyNs": 2130000,
+        "totalBytes": 2056,
+        "reason": "policy requires hybrid group"
+      },
+      {
+        "name": "untrusted-certificate",
+        "passed": true,
+        "taskCompleted": false,
+        "channelVerified": false,
+        "group": "X25519MLKEM768",
+        "toolCalls": 0,
+        "reason": "channel verification failed"
+      },
+      {
+        "name": "transcript-envelope",
+        "passed": true,
+        "taskCompleted": false,
+        "channelVerified": false,
+        "toolCalls": 0,
+        "reason": "both transcript envelopes opened to the recorded transcript"
+      },
+      {
+        "name": "log-hygiene",
+        "passed": true,
+        "taskCompleted": false,
+        "channelVerified": false,
+        "toolCalls": 0,
+        "reason": "log contains lengths and check results only"
+      }
+    ],
+    "log": "task=read-status calls=5\nclassical group=X25519 verified=true calls=5 bytes=10280 latencyNs=11432083 task=true\nhybrid group=X25519MLKEM768 verified=true calls=5 bytes=21640 latencyNs=11005916 task=true\nenvelope mlkemBytes=1506 rsaBytes=802 mlkemRoundTrip=true rsaRoundTrip=true\ncase=classical-happy-path pass=true task=true verified=true reason=verified channel and completed the scripted task\ncase=hybrid-happy-path pass=true task=true verified=true reason=verified channel and completed the scripted task\ncase=hybrid-required-policy pass=true task=false verified=true reason=policy requires hybrid group\ncase=untrusted-certificate pass=true task=false verified=false reason=channel verification failed\ncase=transcript-envelope pass=true task=false verified=false reason=both transcript envelopes opened to the recorded transcript\n",
+    "environment": "go1.27.5 \u00b7 darwin/arm64"
+  }
+}
