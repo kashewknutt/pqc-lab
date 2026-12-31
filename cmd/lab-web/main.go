@@ -41,6 +41,7 @@ func main() {
 	slot := make(chan struct{}, 1)
 	mux.HandleFunc("POST /api/tls", oneRunAtATime(slot, serveTLSComparison))
 	mux.HandleFunc("POST /api/compare", oneRunAtATime(slot, servePrimitiveComparison))
+	mux.HandleFunc("POST /api/agent", oneRunAtATime(slot, serveAgentSuite))
 	server := &http.Server{Addr: "127.0.0.1:8765", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	log.Printf("PQC Lab at http://%s", server.Addr)
 	log.Fatal(server.ListenAndServe())
